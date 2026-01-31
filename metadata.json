@@ -1,0 +1,7 @@
+{
+  "name": "Neon Aegis: AR Gesture Striker",
+  "description": "A high-end AR shooting game using hand tracking, Three.js, and adaptive aim smoothing for a cyberpunk arcade experience.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

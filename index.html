@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Aegis AR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+        body { margin: 0; overflow: hidden; background: #000; font-family: 'Orbitron', sans-serif; }
+        canvas { display: block; }
+        .neon-text { text-shadow: 0 0 10px rgba(0, 255, 255, 0.8), 0 0 20px rgba(0, 255, 255, 0.5); }
+        .neon-border { border: 1px solid rgba(0, 255, 255, 0.3); box-shadow: 0 0 15px rgba(0, 255, 255, 0.2); }
+        .mystery-text { text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff; color: #fff; }
+        #root { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+        #video-container { position: absolute; inset: 0; z-index: -1; }
+        video { transform: scaleX(-1); object-fit: cover; width: 100%; height: 100%; }
+        .fire-flash { position: absolute; inset: 0; background: rgba(255,255,255,0.1); pointer-events: none; opacity: 0; transition: opacity 0.05s; z-index: 5; }
+        .fire-flash.active { opacity: 1; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "three": "https://esm.sh/three@^0.182.0"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="video-container">
+        <video id="input_video" playsinline></video>
+    </div>
+    <div id="root"></div>
+    <div id="fire-flash" class="fire-flash"></div>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
